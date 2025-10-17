@@ -2,7 +2,7 @@
 
 ## Overview
 
-The Code Style Enforcer Agent automatically analyzes and fixes code style issues in Java projects, ensuring compliance with Parchment Google Style guidelines.
+The Code Style Enforcer Agent automatically analyzes and fixes code style issues in Java projects, ensuring compliance with Google Style guidelines.
 
 ## Features
 
