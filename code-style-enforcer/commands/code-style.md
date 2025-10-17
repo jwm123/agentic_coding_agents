@@ -5,7 +5,7 @@ agent: code-style-enforcer
 
 # Code Style Enforcement
 
-Please analyze and fix code style issues in this project following the Parchment Google Style guidelines.
+Please analyze and fix code style issues in this project following Google Style guidelines.
 
 Focus on:
 1. Test naming convention: {methodName}_When_{scenario}_Expect_{result}
