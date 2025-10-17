@@ -12,17 +12,25 @@ This repository serves as a foundation for building intelligent coding agents th
 agentic_coding_agents/
 ├── agentic_coding_agents/    # Main package directory
 │   ├── agents/               # AI-powered coding agents
-│   │   └── __init__.py
+│   │   ├── __init__.py
+│   │   └── base.py          # BaseAgent abstract class
 │   ├── commands/             # Command-line utilities
-│   │   └── __init__.py
+│   │   ├── __init__.py
+│   │   └── base.py          # BaseCommand abstract class
 │   └── __init__.py
+├── examples/                 # Example implementations
+│   ├── example_agent.py     # Example custom agent
+│   ├── example_command.py   # Example custom command
+│   └── README.md            # Examples documentation
 ├── tests/                    # Test suite
+│   ├── agents/              # Agent tests
+│   └── commands/            # Command tests
 ├── .gitignore               # Git ignore patterns
 ├── pyproject.toml           # Project configuration and dependencies
 ├── requirements.txt         # Production dependencies
 ├── README.md               # This file
 ├── LICENSE                 # Apache 2.0 License
-└── CONTRIBUTING.md         # Contribution guidelines (to be created)
+└── CONTRIBUTING.md         # Contribution guidelines
 ```
 
 ## Getting Started
@@ -88,20 +96,40 @@ mypy agentic_coding_agents
 To add a new agent:
 
 1. Create a new Python file in `agentic_coding_agents/agents/`
-2. Implement your agent class
+2. Implement your agent class by extending `BaseAgent`
 3. Add appropriate tests in `tests/agents/`
 4. Update the `agents/__init__.py` to export your agent
 5. Document your agent in this README
+
+See `examples/example_agent.py` for a complete example.
 
 ## Adding New Commands
 
 To add a new command:
 
 1. Create a new Python file in `agentic_coding_agents/commands/`
-2. Implement your command function or class
+2. Implement your command class by extending `BaseCommand`
 3. Add appropriate tests in `tests/commands/`
 4. Update the `commands/__init__.py` to export your command
 5. Document your command in this README
+
+See `examples/example_command.py` for a complete example.
+
+## Examples
+
+The `examples/` directory contains working examples that demonstrate how to use the framework:
+
+- **example_agent.py**: Shows how to create a custom agent (CodeReviewAgent)
+- **example_command.py**: Shows how to create a custom command (FormatCommand)
+
+Run the examples:
+
+```bash
+python examples/example_agent.py
+python examples/example_command.py
+```
+
+For more details, see [examples/README.md](examples/README.md).
 
 ## Contributing
 
