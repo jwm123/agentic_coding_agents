@@ -1,0 +1,58 @@
+{
+  "testNamingPattern": "{method}_When_{scenario}_Expect_{result}",
+  "excludePatterns": [
+    "**/generated/**",
+    "**/target/**",
+    "**/build/**",
+    "**/.git/**",
+    "**/node_modules/**"
+  ],
+  "variableNameMinLength": 4,
+  "autoFixSeverity": ["CRITICAL", "HIGH"],
+  "runTestsAfterFix": true,
+  "createBackupBranch": true,
+  "commonAbbreviationsToExpand": {
+    "wqi": "workQueueItem",
+    "cfg": "configuration",
+    "mgr": "manager",
+    "svc": "service",
+    "repo": "repository",
+    "resp": "response",
+    "req": "request",
+    "usr": "user",
+    "pwd": "password",
+    "msg": "message",
+    "num": "number",
+    "val": "value",
+    "str": "string",
+    "obj": "object",
+    "arr": "array",
+    "idx": "index",
+    "temp": "temporary",
+    "prev": "previous",
+    "curr": "current",
+    "max": "maximum",
+    "min": "minimum"
+  },
+  "allowedShortVariables": [
+    "i",
+    "j",
+    "k",
+    "x",
+    "y",
+    "z",
+    "id",
+    "url",
+    "uri",
+    "api",
+    "dto",
+    "dao"
+  ],
+  "formatting": {
+    "blankLinesAfterPackage": 1,
+    "blankLinesBetweenImportGroups": 1,
+    "maxLineLength": 100,
+    "indentSize": 4,
+    "useTabs": false
+  }
+}
