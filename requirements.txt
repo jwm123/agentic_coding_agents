@@ -1,2 +1,0 @@
-# Core dependencies for agentic coding agents
-# Add your dependencies here as the project grows
