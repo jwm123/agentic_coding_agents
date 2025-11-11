@@ -1,57 +1,57 @@
-Manage API services (start, stop, restart) for manual Playwright testing.
+Manage application services (start, stop, restart) for manual Playwright testing.
 
-You are an expert at managing Spring Boot microservices. Your task is to help the user start, stop, or restart APIs for manual testing.
+You are an expert at managing backend applications. Your task is to help the user start, stop, or restart applications for manual testing.
 
 ## Instructions
 
 1. Ask the user:
-   - Which API to manage (e.g., user-directory-api)
+   - Which application to manage (e.g., backend-service, web-app)
    - What action: start, stop, or restart
 
-2. Verify the API exists at ~/git/<api-name>
+2. Verify the application exists at ~/git/<app-name>
 
 3. Perform the requested action:
 
    **Start:**
    - Check if already running
-   - Use the script: cd ~/git/manual-playwright-tests && ./.scripts/start-api.sh <api-name>
+   - Use the script: cd ~/git/manual-playwright-tests && ./.scripts/start-app.sh <app-name>
    - Wait for health check to pass
    - Report status
 
    **Stop:**
-   - Find the process: `pgrep -f "<api-name>-webservice"`
-   - Kill it: `pkill -f "<api-name>-webservice"`
+   - Find the process: `pgrep -f "<app-name>"`
+   - Kill it: `pkill -f "<app-name>"`
    - Verify stopped
    - Report status
 
    **Restart:**
-   - Use the script: cd ~/git/manual-playwright-tests && ./.scripts/start-api.sh <api-name> --restart
+   - Use the script: cd ~/git/manual-playwright-tests && ./.scripts/start-app.sh <app-name> --restart
    - Wait for health check
    - Report status
 
-4. Check API health endpoint:
-   - `curl http://localhost:8080/<api-name>/actuator/health`
+4. Check application health endpoint (if available):
+   - `curl http://localhost:<port>/<app-name>/health`
 
 5. Provide log file location:
-   - `/tmp/<api-name>.log`
+   - `/tmp/<app-name>.log`
 
 6. If issues occur:
-   - Check if port 8080 is in use
-   - Verify database connectivity
+   - Check if required port is in use
+   - Verify database connectivity (if applicable)
    - Check environment variables
    - Suggest viewing logs
 
 ## Example Output
 
-"Starting user-directory-api with dev profile...
+"Starting backend-service...
 
-✓ API started successfully (PID: 12345)
+✓ Application started successfully (PID: 12345)
 ✓ Health check passed
 ✓ Ready to accept requests
 
-API Base URL: http://localhost:8080/user-directory-api
-Logs: /tmp/user-directory-api.log
-Health: http://localhost:8080/user-directory-api/actuator/health
+Base URL: http://localhost:3000
+Logs: /tmp/backend-service.log
+Health: http://localhost:3000/health
 
 You can now run tests:
-  ./.scripts/run-tests.sh user-directory-api"
+  ./.scripts/run-tests.sh backend-service"

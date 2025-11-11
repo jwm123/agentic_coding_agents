@@ -6,20 +6,20 @@ You are an expert at running and managing Playwright tests. Your task is to help
 
 1. Ask the user what tests they want to run (if not specified):
    - All tests
-   - Tests for a specific API (e.g., user-directory-api)
-   - Tests for a specific story (e.g., user-directory-api/GOLD-1234)
+   - Tests for a specific app (e.g., backend-service)
+   - Tests for a specific story (e.g., my-app/TICKET-123)
    - A specific test file
 
 2. Navigate to ~/git/manual-playwright-tests
 
-3. Check if the API is running:
+3. Check if the application is running:
    - Try health check endpoint
    - If not running, offer to start it
 
 4. Run the appropriate command:
    - All tests: `npm test`
-   - API tests: `./.scripts/run-tests.sh <api-name>`
-   - Story tests: `./.scripts/run-tests.sh <api-name> <story-id>`
+   - App tests: `./.scripts/run-tests.sh <app-name>`
+   - Story tests: `./.scripts/run-tests.sh <app-name> <story-id>`
    - Specific file: `npx playwright test <file-path>`
 
 5. Monitor the test output and report:
@@ -30,21 +30,21 @@ You are an expert at running and managing Playwright tests. Your task is to help
 6. If tests fail:
    - Suggest viewing the HTML report: `npm run report`
    - Offer to run in debug/headed mode
-   - Check API logs if connection issues
+   - Check application logs if connection issues
 
 7. Provide next steps based on results
 
 ## Example Output
 
-"Running tests for user-directory-api/GOLD-1234...
+"Running tests for my-app/TICKET-123...
 
 Results:
 ✓ 8 passed
 ✗ 1 failed
 
 Failed test:
-- Test 9: Search by unverified secondary email
+- Test 9: Validation test
   Expected 200, got 404
 
 View detailed report: npm run report
-Run in debug mode: npx playwright test user-directory-api/GOLD-1234/ --debug"
+Run in debug mode: npx playwright test my-app/TICKET-123/ --debug"

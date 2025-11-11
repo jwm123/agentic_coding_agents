@@ -4,7 +4,7 @@ Claude Code commands for managing manual Playwright end-to-end tests.
 
 ## Overview
 
-This directory contains Claude Code commands to help manage the manual-playwright-tests repository located at `~/git/manual-playwright-tests`. The commands provide an AI-assisted interface for creating tests, running them, and managing API services.
+This directory contains Claude Code commands to help manage the manual-playwright-tests repository located at `~/git/manual-playwright-tests`. The commands provide an AI-assisted interface for creating tests, running them, and managing application services.
 
 ## Commands
 
@@ -18,8 +18,8 @@ Creates a new test scaffold in the manual-playwright-tests repository.
 ```
 
 The command will prompt for:
-- API name
-- Story/ticket ID
+- App name
+- Feature/bug/ticket ID
 - Test name (optional)
 - Brief description
 
@@ -33,10 +33,10 @@ The command will prompt for:
 **Example:**
 ```
 /create-manual-test
-> API: user-directory-api
-> Story: GOLD-1234
+> App: backend-service
+> Ticket: TICKET-123
 > Test name: user-creation
-> Description: Test user creation with secondary emails
+> Description: Test user creation workflow
 ```
 
 ### /run-manual-tests
@@ -50,12 +50,12 @@ Runs Playwright tests from the manual-playwright-tests repository.
 
 The command can run:
 - All tests
-- Tests for a specific API
-- Tests for a specific story
+- Tests for a specific app
+- Tests for a specific feature/bug
 - A specific test file
 
 **What it does:**
-- Checks if API is running
+- Checks if application is running
 - Executes the appropriate test command
 - Reports test results
 - Suggests next steps on failures
@@ -63,12 +63,12 @@ The command can run:
 **Example:**
 ```
 /run-manual-tests
-> Run: user-directory-api/GOLD-3860
+> Run: backend-service/TICKET-123
 ```
 
 ### /manage-api
 
-Manages API services (start, stop, restart) for testing.
+Manages application services (start, stop, restart) for testing.
 
 **Usage:**
 ```
@@ -76,20 +76,20 @@ Manages API services (start, stop, restart) for testing.
 ```
 
 The command will prompt for:
-- API name
+- Application name
 - Action (start/stop/restart)
 
 **What it does:**
-- Starts API with dev profile
-- Stops running API
-- Restarts API
+- Starts application
+- Stops running application
+- Restarts application
 - Checks health endpoint
 - Provides log file location
 
 **Example:**
 ```
 /manage-api
-> API: user-directory-api
+> App: backend-service
 > Action: restart
 ```
 
@@ -99,14 +99,14 @@ The commands manage tests in this structure:
 
 ```
 ~/git/manual-playwright-tests/
-├── <api-name>/
-│   ├── <story-id>/
+├── <app-name>/
+│   ├── <ticket-id>/
 │   │   ├── test-*.ts
 │   │   └── README.md
 │   └── shared/
 ├── .scripts/
 │   ├── create-test.sh
-│   ├── start-api.sh
+│   ├── start-app.sh
 │   └── run-tests.sh
 └── docs/
 ```
@@ -119,7 +119,7 @@ These commands integrate with the manual-playwright-tests repository and leverag
 
 - manual-playwright-tests repository set up at ~/git/manual-playwright-tests
 - Node.js and Playwright installed
-- APIs available at ~/git/<api-name>
+- Applications available at ~/git/<app-name>
 
 ## Related
 
